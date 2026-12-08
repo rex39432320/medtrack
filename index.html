@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedTrack - Smart Medication Reminder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><h1>MedTrack</h1><p>Smart Medication Reminder and Tracking System</p></div>
+  <button id="notify">Enable notifications</button>
+</header>
+<main>
+  <section class="stats">
+    <div><strong id="taken">0/0</strong><span>doses taken today</span></div>
+    <div><strong id="today">100%</strong><span>adherence today</span></div>
+    <div><strong id="week">100%</strong><span>adherence, 7 days</span></div>
+  </section>
+  <div class="grid">
+    <section class="card">
+      <h2>Add medicine</h2>
+      <form id="form" novalidate>
+        <label>Name<input id="name" placeholder="Metformin"></label>
+        <label>Dose<input id="dose" placeholder="1 tablet after food"></label>
+        <label>Times (24-hour, comma separated)<input id="times" placeholder="08:00, 20:00"></label>
+        <div class="row">
+          <label>Start<input id="start" type="date"></label>
+          <label>Days<input id="days" type="number" min="1" value="30"></label>
+          <label>Stock<input id="stock" type="number" min="0" value="30"></label>
+        </div>
+        <p id="error" role="alert"></p>
+        <button type="submit">Add medicine</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Today's schedule <small id="date"></small></h2>
+      <ul id="schedule"></ul>
+    </section>
+  </div>
+  <section class="card">
+    <h2>My medicines <button class="ghost" id="export">Export history (CSV)</button></h2>
+    <ul id="meds"></ul>
+  </section>
+  <p class="note">A student project, not medical advice. Data stays in this browser. Reminders appear while this page is open.</p>
+</main>
+<div id="toast" role="status"></div>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
